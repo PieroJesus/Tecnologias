@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Geolocalización</title>
+</head>
+<body>
+
+<h2>Consulta de Geolocalización</h2>
+
+<h3>Origen</h3>
+Lat: <input id="oLat" value="-16.414005">
+Lon: <input id="oLon" value="-71.515773">
+<p id="dirOrigen"></p>
+
+<h3>Destino</h3>
+Lat: <input id="dLat" value="-16.406547">
+Lon: <input id="dLon" value="-71.553179">
+<p id="dirDestino"></p>
+
+<button onclick="consultar()">Consultar</button>
+
+<p>Distancia: <span id="dist"></span> km</p>
+<p>Tiempo: <span id="tiempo"></span> min</p>
+
+<script>
+async function consultar() {
+  const oLat = document.getElementById("oLat").value;
+  const oLon = document.getElementById("oLon").value;
+  const dLat = document.getElementById("dLat").value;
+  const dLon = document.getElementById("dLon").value;
+
+  const gO = await fetch(`/api/geocode?lat=${oLat}&lon=${oLon}`).then(r => r.json());
+  const gD = await fetch(`/api/geocode?lat=${dLat}&lon=${dLon}`).then(r => r.json());
+
+  document.getElementById("dirOrigen").textContent = gO.direccion;
+  document.getElementById("dirDestino").textContent = gD.direccion;
+
+  const r = await fetch(`/api/ruta?oLat=${oLat}&oLon=${oLon}&dLat=${dLat}&dLon=${dLon}`).then(r => r.json());
+
+  document.getElementById("dist").textContent = r.distancia_km;
+  document.getElementById("tiempo").textContent = r.duracion_min;
+}
+</script>
+
+</body>
+</html>
